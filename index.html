@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Triexemoi's Games</title>
+  <style>
+    body {
+      background-color: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 18px;
+      color: #ccc;
+    }
+    .game-card {
+      background-color: #222;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 500px;
+      box-shadow: 0 0 10px #000;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .game-card:hover {
+      transform: scale(1.02);
+    }
+    .game-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .stats {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+    .stats span {
+      display: block;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Triexemoi's Games</h1>
+  <p>Look at all those numbers go!</p>
+
+  <div class="game-card" onclick="window.open('https://www.roblox.com/games/97211532652496', '_blank')">
+    <img src="https://tr.rbxcdn.com/0e3b6e7c9e8e5e2e7e2e7e2e7e2e7e2e/420/420/GameIcon/Png" alt="Troll Tower">
+    <h2>🗼 Triexemoi Troll Tower</h2>
+    <div class="stats" id="stats1">
+      <span>🔄 Loading stats...</span>
+    </div>
+  </div>
+
+  <div class="game-card" onclick="window.open('https://www.roblox.com/games/100199208359497', '_blank')">
+    <img src="https://tr.rbxcdn.com/0e3b6e7c9e8e5e2e7e2e7e2e7e2e7e2e/420/420/GameIcon/Png" alt="Troll Tower Test">
+    <h2>🧪 Triexemoi Troll Tower Test</h2>
+    <div class="stats" id="stats2">
+      <span>🔄 Loading stats...</span>
+    </div>
+  </div>
+
+  <script>
+    // Universe IDs của hai game
+    const games = [
+      { id: "97211532652496", statsId: "stats1" },
+      { id: "100199208359497", statsId: "stats2" }
+    ];
+
+    games.forEach(game => {
+      fetch(`https://games.roblox.com/v1/games?universeIds=${game.id}`)
+        .then(res => res.json())
+        .then(data => {
+          const info = data.data[0];
+          document.getElementById(game.statsId).innerHTML = `
+            <span>👥 Players: ${info.playing.toLocaleString()}</span>
+            <span>⭐ Favorites: ${info.favoritedCount.toLocaleString()}</span>
+            <span>👁️ Visits: ${info.visits.toLocaleString()}</span>
+          `;
+        })
+        .catch(err => {
+          document.getElementById(game.statsId).innerHTML = `<span>❌ Failed to load stats</span>`;
+          console.error(err);
+        });
+    });
+  </script>
+</body>
+</html>
